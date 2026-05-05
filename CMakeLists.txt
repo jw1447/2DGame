@@ -36,4 +36,6 @@ target_link_libraries(2DGame PRIVATE
 add_custom_command(TARGET 2DGame POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     ${CMAKE_SOURCE_DIR}/src/img $<TARGET_FILE_DIR:2DGame>/img
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_SOURCE_DIR}/src/fonts $<TARGET_FILE_DIR:2DGame>/fonts
 )

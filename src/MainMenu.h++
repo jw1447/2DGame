@@ -18,9 +18,9 @@ private:
     SDL_Renderer* renderer{nullptr};
 public:
     MainMenu(SDL_Renderer* renderer);
-    char* run();
+    const char* run();
 
-    char *checkKlick();
+    const char *checkKlick(float _x, float _y);
 
     void render();
 };

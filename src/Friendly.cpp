@@ -5,7 +5,6 @@
 #include "Friendly.h++"
 
 #include <iostream>
-#include <__ostream/basic_ostream.h>
 
 void Friendly::Update() {
     SetAnim();

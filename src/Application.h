@@ -20,6 +20,7 @@ private:
     bool            running{true};
     bool            error{false};
     bool            paused{true};
+    bool            isMainMenu{true};
 
     std::vector<std::unique_ptr<Entity>> entities;
     int8_t         entityIndex{-1};

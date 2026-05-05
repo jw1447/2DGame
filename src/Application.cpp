@@ -40,7 +40,7 @@ void Application::run() {
     }
 
     MainMenu mainMenu(renderer);
-    mainMenu.run();
+
 
     entities.push_back(std::make_unique<Friendly>(100.0f, 100.0f, 355.0f/4, 744.0f/4, renderer));
 
@@ -60,6 +60,10 @@ void Application::run() {
         if (seconds <= 0) {
             std::cout << "FPS: " << 1000000000ULL / frameTime << "\n";
             seconds = 1000000000ULL;
+        }
+        if (isMainMenu) {
+            mainMenu.run();
+            isMainMenu = false;
         }
 
     }
@@ -83,6 +87,7 @@ void Application::handleEvents() {
                             entityIndex = -1;
                         }
                     }
+                    break;
                 case SDL_EVENT_MOUSE_MOTION:
                     if (entityIndex >= 0) {
                         entities.at(entityIndex)->setX(event.motion.x);
